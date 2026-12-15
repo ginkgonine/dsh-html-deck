@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-html-deck
+      name: '@local/dsh-html-deck'
+      config: {}

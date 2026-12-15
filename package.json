@@ -1,0 +1,52 @@
+{
+  "name": "@local/dsh-html-deck",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "author": "ginkgonine",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ginkgonine/dsh-html-deck.git"
+  },
+  "description": "Editable HTML report studio with targeted AI agent collaboration and local/Flask media proxy for DeepSeek Harness Web.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./host": "./host.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "host.js",
+    "store.js",
+    "editor-bridge.js",
+    "skill-provider.js",
+    "client.js",
+    "cordis.patch.yml",
+    "assets/quickstart-cover.webp",
+    "skills/html-deck/SKILL.md",
+    "scripts/flask_gallery_agent.py",
+    "demo/quickstart.html",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>HTML Deck 上手指南 · 海岸慢车</title>
+<style>
+/* 这是一份普通的 HTML 汇报。编辑工具、图库与预览灯箱由 HTML Deck 提供。 */
+:root {
+  --hdg-ink:#112e50; --hdg-mid:#415978; --hdg-quiet:#546883; --hdg-blue:#1957c2;
+  --hdg-accent:#ed5928; --hdg-paper:#fbfaf5; --hdg-rule:#d5dddF; --hdg-sky:#e5f0fe;
+  --hdg-mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;
+  --hdg-font:'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;
+}
+html {background:var(--hdg-paper);color:var(--hdg-ink);scroll-padding-block:30px}
+body {margin:0;font:16px/1.65 var(--hdg-font);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.hdg-book {width:min(100% - clamp(28px,8vw,106px),1010px);margin:0 auto;padding:clamp(17px,3.2vw,36px) 0 34px}
+.hdg-book ::selection {background:#ffe69c;color:var(--hdg-ink)}
+.hdg-mast {display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}
+.hdg-logo {display:flex;align-items:center;flex-wrap:wrap;gap:clamp(9px,1.55vw,16px)}
+.hdg-mark {width:clamp(35px,5.25vw,49px);height:auto;display:block;flex:none;color:var(--hdg-blue)}
+.hdg-word {margin:0;font-family:var(--hdg-font);font-weight:800;font-size:clamp(24px,4.15vw,39px);line-height:1.15;letter-spacing:-.055em;color:#0e2b52}
+.hdg-edition {border-left:1px solid #b5c2ce;padding-left:clamp(10px,1.7vw,18px);font-size:clamp(14px,1.9vw,18px);font-weight:650;line-height:1.3;letter-spacing:.05em;white-space:nowrap}
+.hdg-state {display:flex;align-items:center;font-size:13px;line-height:1.6;font-weight:600;color:var(--hdg-quiet);white-space:nowrap}
+.hdg-mode {display:none;align-items:center;gap:7px}
+.hdg-mode:before {content:'';display:block;width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px #7890af16}
+.hdg-state .hdg-outside {display:flex}
+body:has(#dsh-deck-lightbox) .hdg-outside,html[data-dsh-editing] .hdg-outside {display:none}
+body:has(#dsh-deck-lightbox):not(:has(#dsh-deck-toolbar)) .hdg-preview {display:flex;color:var(--hdg-blue)}
+html[data-dsh-editing] .hdg-edit,body:has(#dsh-deck-toolbar) .hdg-edit {display:flex;color:#12735b}
+.hdg-intro {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 14px;margin:13px 0 0;padding-bottom:clamp(17px,2.3vw,25px);border-bottom:2px solid var(--hdg-ink)}
+.hdg-intro p {margin:0;color:var(--hdg-mid);font-size:clamp(14px,1.65vw,17px);text-wrap:pretty}
+.hdg-intro strong {font-weight:650;color:var(--hdg-ink)}
+.hdg-serial {font:600 11px/1.4 var(--hdg-mono);letter-spacing:.12em;color:var(--hdg-quiet)}
+.hdg-start {background:#fff0d4;color:#79411f;padding:10px 14px;border-radius:9px;font-size:14px;margin:14px 0 0}
+html[data-dsh-editing] .hdg-start,body:has(#dsh-deck-toolbar) .hdg-start,.hdg-start .hdg-try,body:has(#dsh-deck-lightbox) .hdg-start .hdg-launch {display:none}
+body:has(#dsh-deck-lightbox) .hdg-start .hdg-try {display:inline}
+.hdg-outline {counter-reset:hdg-chapter;display:block}
+.hdg-stop {display:block;box-sizing:border-box;counter-increment:hdg-chapter;container-type:inline-size;font:normal 15px/1.65 var(--hdg-font);color:var(--hdg-ink);padding:clamp(23px,3.65vw,43px) 0 clamp(26px,4vw,46px);border-bottom:1px solid var(--hdg-rule);min-width:0}
+.hdg-stop:first-child {padding-top:clamp(19px,2.8vw,31px)}
+.hdg-head {display:flex;align-items:center;gap:12px;margin:0 0 10px;line-height:1.4}
+.hdg-step {display:inline-grid;place-items:center;flex:none;font:700 15px/1 var(--hdg-mono);letter-spacing:-.045em;width:35px;height:29px;color:#fff;background:var(--hdg-blue);border-radius:7px;transform:rotate(-3deg);pointer-events:none;
+  &::before{content:counter(hdg-chapter,decimal-leading-zero)}
+}
+.hdg-title {margin:0;font-size:clamp(20px,2.85cqi,27px);line-height:1.4;font-weight:720;letter-spacing:.01em;color:var(--hdg-ink)}
+.hdg-type {margin-left:auto;text-transform:uppercase;color:#61758d;font:600 11px/1.45 var(--hdg-mono);letter-spacing:.13em;white-space:nowrap}
+.hdg-tip {font-family:var(--hdg-font);font-size:clamp(14px,1.65cqi,16px);color:var(--hdg-mid);line-height:1.8;margin:0 0 clamp(14px,2.1cqi,19px);text-wrap:pretty}
+.hdg-tip strong,.hdg-note strong,.hdg-keys strong,.hdg-after strong {font-weight:650;color:var(--hdg-ink)}
+.hdg-key {white-space:nowrap;font:600 .89em/1.32 var(--hdg-mono);padding:.12em .44em;border:1px solid #c6d0da;border-radius:5px;background:#fff;color:#29415e;box-shadow:0 1.5px 0 #d1d9df;vertical-align:.06em;display:inline-block}
+/* 第一张练习：画面不叠透明层，主图的整个区域都能选中。 */
+.hdg-cover {box-sizing:border-box;background:white;border-radius:15px;padding:clamp(8px,1.3cqi,13px);margin:0;border:1px solid #d6dfe4;box-shadow:0 5px 0 #152f5107,0 9px 24px #14305807;font-family:var(--hdg-font);color:var(--hdg-ink)}
+.hdg-photo {display:block;position:relative;box-sizing:border-box;width:100%;aspect-ratio:2.67;overflow:hidden;isolation:isolate;border-radius:9px;background:#b7e1ed}
+.hdg-train {display:block;height:100%;width:100%;max-width:none;object-fit:cover;object-position:50% 50%;cursor:zoom-in;touch-action:pan-y}
+html[data-dsh-editing] .hdg-train[data-dsh-deck-selected] {cursor:grab;touch-action:none}
+.hdg-cover-caption {display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,2.4cqi,28px);padding:clamp(15px,2.45cqi,27px) clamp(9px,2cqi,22px) clamp(9px,1.65cqi,19px)}
+.hdg-words {flex:1;min-width:0}
+.hdg-ticketline {display:flex;align-items:center;gap:9px;font:bold 11px/1.4 var(--hdg-mono);letter-spacing:.16em;color:#1957b7;margin:0 0 7px;flex-wrap:wrap}
+.hdg-track {width:34px;display:block;height:4px;background:repeating-linear-gradient(112deg,#ee5622 0 4px,transparent 4px 7px);flex:none}
+.hdg-cover-title {margin:0;color:#0e3058;font-size:clamp(28px,5.2cqi,55px);font-weight:780;letter-spacing:.015em;line-height:1.23;overflow-wrap:anywhere}
+.hdg-desc {margin:8px 0 0;font-size:clamp(14px,1.7cqi,17px);line-height:1.6;color:var(--hdg-mid);text-wrap:pretty}
+.hdg-stamp {transform:rotate(8deg);width:clamp(105px,18.7cqi,175px);height:auto;display:block;flex:none;color:#2457b0}
+.hdg-note {display:flex;align-items:flex-start;gap:10px;margin:17px 2px 0;font:normal clamp(13px,1.52cqi,15px)/1.75 var(--hdg-font);color:var(--hdg-quiet);text-wrap:pretty}
+.hdg-note p {margin:0}
+.hdg-focus {flex:none;width:19px;height:19px;color:var(--hdg-blue);margin-top:3px}
+/* 站点卡可复制、调序、单独收藏，切勿在卡片上写死站号。 */
+.hdg-route {counter-reset:hdg-station;display:flex;flex-wrap:wrap;gap:clamp(10px,1.6cqi,17px);align-items:stretch}
+.hdg-card {counter-increment:hdg-station;min-width:0;box-sizing:border-box;position:relative;flex:1 1 max(26%,146px);padding:clamp(15px,2.1cqi,23px);color:var(--hdg-ink);border:1px solid #c9dcf3;border-radius:14px;background:#e5f0ff;font-family:var(--hdg-font);line-height:1.55;overflow-wrap:anywhere}
+.hdg-card.hdg-lemon {background:#fff1cf;border-color:#ecd9ab}
+.hdg-card.hdg-mint {background:#dcf2e8;border-color:#bfded2}
+.hdg-picto {height:clamp(52px,8.6cqi,77px);width:auto;display:block;margin:0 0 18px;pointer-events:none}
+.hdg-station {position:absolute;top:16px;right:17px;color:#456478;display:block;pointer-events:none;font:600 12px/1.5 var(--hdg-mono);letter-spacing:.06em;
+  &::before{content:'STOP ' counter(hdg-station,decimal-leading-zero)}
+}
+.hdg-cardtitle {font-weight:710;color:var(--hdg-ink);font-size:clamp(18px,2.3cqi,23px);line-height:1.4;margin:0 0 4px}
+.hdg-cardtext {font-size:clamp(13px,1.5cqi,15px);color:#38566c;margin:0;line-height:1.7}
+.hdg-after {margin:14px 0 0;font-size:clamp(13px,1.52cqi,15px);color:var(--hdg-quiet);line-height:1.8;text-wrap:pretty}
+/* 标准表格。合计为独立的渐进增强，不替换或重建任何单元格。 */
+.hdg-bill {display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,27%);gap:clamp(12px,1.8cqi,20px);font:normal 15px/1.55 var(--hdg-font);color:var(--hdg-ink);font-variant-numeric:tabular-nums}
+.hdg-bill:not(:has(hdg-trip-sum:defined)) {grid-template-columns:minmax(0,1fr)}
+.hdg-scroll {min-width:0;overflow-x:auto;border-radius:12px;border:1px solid #d3dee8;background:#fff;scrollbar-width:thin}
+.hdg-table {width:100%;border-spacing:0;line-height:1.5;color:var(--hdg-ink);font:normal clamp(13px,1.6cqi,16px)/1.5 var(--hdg-font);text-align:left;font-variant-numeric:tabular-nums}
+.hdg-table th,.hdg-table td {padding:clamp(11px,1.48cqi,15px) clamp(10px,1.88cqi,19px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hdg-table th {font-size:.93em;font-weight:650;color:#3b5772;text-align:left;background:#eaf1fb}
+.hdg-table td {border-top:1px solid #e0e8f0}
+.hdg-table td:first-child {font-weight:620}
+.hdg-table td:nth-child(2) {color:var(--hdg-blue);font-weight:700}
+.hdg-table td:last-child {color:var(--hdg-quiet)}
+hdg-trip-sum {display:none}
+hdg-trip-sum:defined {display:flex;flex-direction:column;justify-content:space-between;min-width:0;background:#133965;color:#fff;border-radius:12px;padding:clamp(16px,2.2cqi,26px);box-sizing:border-box;gap:9px;font:500 14px/1.4 var(--hdg-font)}
+/* AI 引用、Skill 与预览 */
+.hdg-letter {padding:clamp(18px,3.4cqi,34px);border-top:4px solid var(--hdg-blue);border-radius:4px 4px 13px 13px;background:#fff;box-shadow:0 0 0 1px #d8e0ea,0 4px 0 #1d406409;font:normal 16px/1.7 var(--hdg-font);color:var(--hdg-ink)}
+.hdg-post {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:0 0 9px;color:#1e589b}
+.hdg-postal {font:650 12px/1.5 var(--hdg-mono);letter-spacing:.17em}
+.hdg-mail {width:57px;display:block;height:auto}
+.hdg-draft {margin:0;font-size:clamp(17px,2.36cqi,24px);line-height:1.85;color:var(--hdg-ink);text-wrap:pretty;font-weight:540}
+.hdg-prompt {box-sizing:border-box;display:flex;gap:10px 18px;align-items:baseline;flex-wrap:wrap;margin:19px 0 0;padding:15px 0 0;border-top:1px dashed #c8d7e6;font-family:var(--hdg-font)}
+.hdg-prompt span {font-weight:700;font-size:13px;color:var(--hdg-blue)}
+.hdg-prompt p {margin:0;flex:1 1 230px;color:var(--hdg-mid);font-size:15px;line-height:1.65}
+.hdg-skill {margin:18px 0 0;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;box-sizing:border-box;background:#e9f0fe;border-radius:10px;padding:14px 17px;line-height:1.65}
+.hdg-skill-name {font:700 15px/1.5 var(--hdg-mono);color:var(--hdg-blue)}
+.hdg-skill p {margin:0;flex:1 1 240px;font-size:14px;line-height:1.7;color:#344b69}
+.hdg-guide {display:block;border:1px solid #d2ddea;border-radius:12px;background:#fff;margin:18px 0 0;color:var(--hdg-ink);font:normal 15px/1.6 var(--hdg-font)}
+.hdg-guide summary {cursor:pointer;list-style-position:inside;padding:13px 18px;font-weight:650;color:var(--hdg-blue);font-size:15px;
+  &::marker{font-size:12px;color:var(--hdg-blue)}
+  html[data-dsh-editing] &::after{content:'Alt + 点击';display:inline-block;margin-left:12px;font-weight:500;color:var(--hdg-quiet);font-size:12px;white-space:nowrap}
+  &:focus-visible{outline-offset:3px;outline:2px solid var(--hdg-blue);border-radius:8px}
+}
+.hdg-keys {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:0 28px;padding:0 18px 12px;margin:0;list-style:none;color:var(--hdg-mid);font-size:14px;font-family:var(--hdg-font)}
+.hdg-keys li {padding:11px 0;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #e5ebf1;gap:5px 9px}
+.hdg-again {margin:0;padding:0 18px 16px;line-height:1.75;color:var(--hdg-quiet);font-size:13px}
+.hdg-finish {display:flex;margin:10px 0 0;flex-wrap:wrap;align-items:baseline;gap:11px 16px}
+.hdg-finish p {margin:0;color:var(--hdg-quiet);font-size:14px;line-height:1.8}
+.hdg-footer {display:flex;align-items:center;gap:17px;margin-top:24px;color:var(--hdg-blue);font:650 11px/1.5 var(--hdg-mono);letter-spacing:.13em}
+.hdg-tail {flex:1;height:5px;background:repeating-linear-gradient(-55deg,#8ca7c4 0 2px,transparent 2px 5px);opacity:.7}
+.hdg-sun {height:22px;width:22px;border-radius:50%;background:var(--hdg-accent)}
+@container (max-width:610px) {
+  .hdg-bill {grid-template-columns:minmax(0,1fr)}
+  hdg-trip-sum:defined {flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 15px;padding:13px 16px}
+  .hdg-photo {aspect-ratio:2.2}
+  .hdg-stamp {width:22%}
+  .hdg-picto {height:48px;margin-bottom:14px}
+  .hdg-card {padding:13px;flex:1 1 max(27%,113px)}
+  .hdg-station {font-size:10px;top:9px;right:9px;letter-spacing:0}
+}
+@container (min-width:486px) {
+  .hdg-route:has(> .hdg-card:nth-child(4)):not(:has(> .hdg-card:nth-child(5))) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (min-width:754px) {
+  .hdg-route:has(> .hdg-card:nth-child(4)):not(:has(> .hdg-card:nth-child(5))) {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .hdg-route:has(> .hdg-card:nth-child(4)) .hdg-station {right:12px;top:12px;letter-spacing:.02em}
+}
+@container (max-width:485px) {
+  .hdg-type {display:none}
+  .hdg-ticketline {font-size:10px;letter-spacing:.1em}
+  .hdg-cover-caption {padding-inline:7px;display:block;position:relative}
+  .hdg-stamp {display:none}
+  .hdg-route {gap:9px}
+  .hdg-card {flex:1 1 100%;display:grid;grid-template-columns:58px 1fr;column-gap:12px;align-items:center;padding:13px 15px}
+  .hdg-picto {grid-column:1;grid-row:1/3;width:56px;height:auto;margin:0}
+  .hdg-cardtitle {grid-column:2;font-size:17px;margin:0 49px 1px 0}
+  .hdg-cardtext {grid-column:2;font-size:13px}
+  .hdg-station {right:13px;top:15px}
+  .hdg-step {width:30px;height:25px;font-size:13px}
+  .hdg-head {gap:9px}
+  .hdg-table th,.hdg-table td {padding:10px 9px}
+  .hdg-prompt {gap:4px}
+}
+@media (max-width:655px){.hdg-serial{display:none}.hdg-state{font-size:12px}}
+@media (max-width:430px){.hdg-edition{font-size:13px}.hdg-mark{width:30px}.hdg-word{font-size:22px}.hdg-state{font-size:11px}.hdg-mast{column-gap:12px}.hdg-book{width:calc(100% - 28px)}}
+@media (max-width:355px){.hdg-edition{display:none}}
+@media print{.hdg-stop,.hdg-card,.hdg-letter,.hdg-cover{break-inside:avoid}.hdg-state,.hdg-start,.hdg-serial{display:none}.hdg-book{width:100%}html{background:white;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="hdg-book">
+  <header class="hdg-mast" data-deck-block="指南页眉">
+    <div class="hdg-logo">
+      <svg class="hdg-mark" viewBox="0 0 52 52" aria-hidden="true"><rect x="5" y="13" width="34" height="32" rx="6" transform="rotate(-12 22 29)" fill="#ff612d"/><rect x="10" y="8" width="34" height="33" rx="6" fill="#c6dffb" stroke="#fbfaf5" stroke-width="2"/><rect x="15" y="5" width="34" height="33" rx="6" transform="rotate(8 32 21)" fill="currentColor" stroke="#fbfaf5" stroke-width="2"/><path d="m26 16-5 4 4 6m13-8 4 6-6 4m-8 1 7-14" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></svg>
+      <h1 class="hdg-word">HTML Deck</h1><span class="hdg-edition">上手指南</span>
+    </div>
+    <div class="hdg-state" aria-live="polite"><span class="hdg-mode hdg-edit">编辑中</span><span class="hdg-mode hdg-preview">预览中</span><span class="hdg-mode hdg-outside">独立阅读</span></div>
+  </header>
+  <div class="hdg-intro"><p>在左侧对话里让 AI 写初稿，在右侧直接改。<strong>这份旅行小刊就是练习页。</strong></p><span class="hdg-serial">DSH &nbsp;/&nbsp; FIELD GUIDE</span></div>
+  <p class="hdg-start"><span class="hdg-launch">要动手练习，请在 DSH 右侧「HTML 汇报」面板打开这份文件，切到「编辑」。</span><span class="hdg-try">这是预览模式。点图可看大图；想练习改字和调构图，点面板上方的「编辑」。</span></p>
+  <main class="hdg-outline">
+    <section class="hdg-stop" data-deck-block="文字与图片">
+      <header class="hdg-head"><i class="hdg-step" aria-hidden="true"></i><h2 class="hdg-title">改标题，调构图</h2><span class="hdg-type">Text &amp; image</span></header>
+      <p class="hdg-tip">点封面标题，把「海边」换成你的目的地。按 <kbd class="hdg-key">Esc</kbd> 结束输入，再按 <kbd class="hdg-key">Ctrl+S</kbd> 保存。看到「已保存到原 HTML 文件」后再切换预览。</p>
+      <figure class="hdg-cover" data-deck-block="旅行封面">
+        <div class="hdg-photo" data-deck-block="封面画框">
+          <img class="hdg-train" data-deck-role="封面图" alt="橙红色慢车驶过海湾石桥，远处的白色灯塔守着岬角" src="/api/html-deck/assets/quickstart-cover.webp">
+        </div>
+        <figcaption class="hdg-cover-caption">
+          <div class="hdg-words">
+            <div class="hdg-ticketline"><i class="hdg-track" aria-hidden="true"></i><span>COASTAL EXPRESS</span></div>
+            <h3 class="hdg-cover-title" data-deck-role="封面标题">下一站，海边。</h3>
+            <p class="hdg-desc">坐上早班慢车，去灯塔下寄一张明信片。</p>
+          </div>
+          <svg class="hdg-stamp" viewBox="0 0 176 107" aria-label="海岸铁路邮戳" role="img" data-deck-role="海岸邮戳">
+            <g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="119" cy="53" r="47"/><circle cx="119" cy="53" r="43.5" stroke-dasharray="1 3"/><circle cx="119" cy="53" r="31.5"/><path d="M3 40c23 15 45-16 77 0M3 48c23 15 45-16 77 0M3 56c23 15 45-16 77 0M3 64c23 15 45-16 77 0" stroke-width="2.5"/><path d="M97 62q6-4 12 0t12 0t12 0t11 0m-44 6q5-3 10 0t10 0t11 0t10 0m-33-11 4-19h12l4 19m-19-19h18m-13 0v-6h8v6m-12-5 8-6 8 6m-13 13h11m-13 5h14M97 47l9-5m-7-5 6 1m25-4 11-3m-10 8 11 3" stroke-linejoin="round"/></g>
+            <g fill="currentColor"><circle cx="82" cy="53" r="2.4"/><circle cx="156" cy="53" r="2.4"/><circle cx="119" cy="15" r="2.4"/><circle cx="119" cy="91" r="2.4"/><path d="m85 29 3-5 3 4 4 2-5 2-3 4-1-5-4-1zm61 46 2-5 2 5 5 2-5 1-2 5-2-4-5-2z"/></g><circle cx="137" cy="49" r="5" fill="#f26330"/>
+          </svg>
+        </figcaption>
+      </figure>
+      <div class="hdg-note">
+        <svg class="hdg-focus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8V4q0-1 1-1h4m8 0h4q1 0 1 1v4M3 16v4q0 1 1 1h4m8 0h4q1 0 1-1v-4"/><circle cx="12" cy="12" r="4.5"/></svg>
+        <p><strong>给灯塔一个特写。</strong>点图选中，用「缩放」滑块放大到 2×，再向左下方拖动图片，让灯塔出现在画面右侧。点「↺」恢复构图。</p>
+      </div>
+      <details class="hdg-guide" data-deck-block="换图说明">
+        <summary><span>换成自己的照片</span></summary>
+        <p class="hdg-again">打开面板的「图源 → + 管理图源」，添加 DSH 所在机器的本地目录或远端 Flask/HTTP 图库。点封面图，再点「换图」，从图库挑一张。汇报里保存的是图片地址，展示时要能访问原图源。</p>
+      </details>
+      <p class="hdg-after">编辑时按住 <kbd class="hdg-key">Alt</kbd> 再点折叠标题，就能展开；预览时直接点。</p>
+    </section>
+
+    <section class="hdg-stop" data-deck-block="站点卡片与模板">
+      <header class="hdg-head"><i class="hdg-step" aria-hidden="true"></i><h2 class="hdg-title">给旅行加一站</h2><span class="hdg-type">Blocks &amp; templates</span></header>
+      <p class="hdg-tip">点卡片的小插画，确认浮条显示「站点卡」，按 <kbd class="hdg-key">Ctrl+D</kbd> 复制。先用 <kbd class="hdg-key">Alt+↑</kbd> 或 <kbd class="hdg-key">Alt+↓</kbd> 移动新卡，看站号自动更新，再点站名改字。</p>
+      <div class="hdg-route" data-deck-block="沿途站点">
+        <article class="hdg-card" data-deck-block="站点卡">
+          <i class="hdg-station" aria-hidden="true"></i>
+          <svg class="hdg-picto" viewBox="0 0 86 76" aria-hidden="true"><g stroke="#123961" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"><path d="M14 72h56m-45-2 7-12m27 12-7-12m-30 8h41" fill="none"/><path d="M32 11 43 3l11 8" fill="none"/><rect x="17" y="11" width="52" height="49" rx="10" fill="#ff6936"/><path d="M18 33h50v11H18z" fill="#fff4ce" stroke="none"/><rect x="23" y="19" width="40" height="19" rx="4" fill="#eafaff"/><path d="M43 20v17M36 53h14"/><circle cx="28" cy="49" r="3.5" fill="#ffd970"/><circle cx="58" cy="49" r="3.5" fill="#ffd970"/></g></svg>
+          <h3 class="hdg-cardtitle">海湾车站</h3>
+          <p class="hdg-cardtext">坐在靠海的一侧，等车过桥。</p>
+        </article>
+        <article class="hdg-card hdg-lemon" data-deck-block="站点卡">
+          <i class="hdg-station" aria-hidden="true"></i>
+          <svg class="hdg-picto" viewBox="0 0 86 76" aria-hidden="true"><circle cx="63" cy="20" r="13" fill="#ffbf28"/><g fill="none" stroke="#16375e" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"><path d="m24 57 6-32h16l6 32" fill="#fffdf2"/><path d="M28 37h20l2 10H26z" fill="#fa6738"/><path d="M25 25h26M30 23V13h16v10M37 3v4"/><path fill="#fa6738" d="m26 14 12-9 12 9Z"/><path d="M12 17h10M9 26l12-3M7 60q7-7 14 0t14 0t14 0t14 0t14 0M14 69q7-6 14 0t14 0t14 0t14 0"/><path d="M35 18v4m6-4v4"/></g></svg>
+          <h3 class="hdg-cardtitle">白塔岬角</h3>
+          <p class="hdg-cardtext">沿着石阶上去，看帆船转弯。</p>
+        </article>
+        <article class="hdg-card hdg-mint" data-deck-block="站点卡">
+          <i class="hdg-station" aria-hidden="true"></i>
+          <svg class="hdg-picto" viewBox="0 0 86 76" aria-hidden="true"><g stroke="#153a5c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 60h72q-7 7-20 7H25Q12 67 6 60Z" fill="#a8d0f6"/><path d="M59 28h9q9 0 8 10T57 48" fill="none"/><path d="M13 24h50q0 30-15 35H28Q13 54 13 24Z" fill="#fffdf0"/><path d="M16 36h44m-42 9h40" stroke="#1d64bf"/><path d="M25 16c5-4-6-7 0-12m13 12c5-4-6-7 0-12m13 12c5-4-6-7 0-12" fill="none"/></g><circle cx="38" cy="40" r="6.5" fill="#ff6736" stroke="#fffdf0" stroke-width="2"/></svg>
+          <h3 class="hdg-cardtitle">港口咖啡馆</h3>
+          <p class="hdg-cardtext">找个窗边的位置，写张明信片。</p>
+        </article>
+      </div>
+      <p class="hdg-after">只选到了文字？点浮条「父级」选整张卡。点「存模板」收藏，下次从「模板 → 我收藏的模板」插入。要移动整节，在「大纲」里点章节旁的箭头。</p>
+    </section>
+
+    <section class="hdg-stop" data-deck-block="表格与预算">
+      <header class="hdg-head"><i class="hdg-step" aria-hidden="true"></i><h2 class="hdg-title">给预算加一份冰淇淋</h2><span class="hdg-type">Table</span></header>
+      <p class="hdg-tip">点最后一行的单元格，选「+行」，填入「冰淇淋 / 12 / 港口」。这页的合计会从 <strong>100 元变成 112 元</strong>。</p>
+      <div class="hdg-bill" data-deck-block="旅行预算">
+        <div class="hdg-scroll">
+          <table class="hdg-table" data-deck-block="预算表" aria-label="单人旅行预算">
+            <thead><tr><th scope="col">项目</th><th scope="col" data-hdg-cost>金额（元）</th><th scope="col">地点</th></tr></thead>
+            <tbody>
+              <tr><td>单程车票</td><td>42</td><td>海湾车站</td></tr>
+              <tr><td>午餐</td><td>38</td><td>白塔岬角</td></tr>
+              <tr><td>手冲咖啡</td><td>20</td><td>港口</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <hdg-trip-sum data-deck-role="本页自动合计" role="status" aria-live="polite"></hdg-trip-sum>
+      </div>
+      <p class="hdg-after">也可以用「+列」加一列备注。行列编辑来自插件，自动合计由这份 HTML 示例提供。</p>
+    </section>
+
+    <section class="hdg-stop" data-deck-block="AI 局部改写">
+      <header class="hdg-head"><i class="hdg-step" aria-hidden="true"></i><h2 class="hdg-title">只让 AI 改一段</h2><span class="hdg-type">Quote &amp; AI</span></header>
+      <p class="hdg-tip">先按 <kbd class="hdg-key">Ctrl+S</kbd> 保存。点明信片正文，选「引用到对话」。保留左侧输入框里的引用标记（如【HTML引用1】），在后面补上要求再发送。若提示已复制，先粘贴标记。</p>
+      <article class="hdg-letter" data-deck-block="旅途明信片">
+        <header class="hdg-post"><span class="hdg-postal">POSTCARD &nbsp; / &nbsp; 海湾来信</span>
+          <svg class="hdg-mail" viewBox="0 0 60 35" fill="none" aria-hidden="true"><g stroke="#205bb9" stroke-width="2"><path d="M1 12h14M5 18h10M10 24h5"/><rect x="20" y="4" width="37" height="27" rx="3"/><path d="m22 7 17 13L56 7M22 29l12-12m10 0 12 12"/></g><circle cx="39" cy="20" r="4.3" fill="#f6602b"/></svg>
+        </header>
+        <p class="hdg-draft" data-deck-role="明信片正文">火车快到站的时候，我从车窗里看到了那座白色灯塔。我一直看着它，等想起来要拍照的时候，火车已经开进隧道了。</p>
+      </article>
+      <div class="hdg-prompt" data-deck-block="改写要求"><span>试试这样说</span><p>只改这段，保留白色灯塔和错过拍照的细节，压缩到 30 字以内。不要改排版。</p></div>
+      <aside class="hdg-skill" data-deck-block="从零起稿"><span class="hdg-skill-name">/html-deck</span><p>已启用内置 Skill？在新对话里输入左边的指令，再写：<strong>用我的行程做一份可编辑的旅行小刊，保留封面、站点卡和预算表。</strong></p></aside>
+      <details class="hdg-guide" data-deck-block="自定义汇报风格">
+        <summary><span>下次还用同一套风格</span></summary>
+        <p class="hdg-again">「存模板」保留一块现成的版式，风格 Skill 则告诉 AI 每次怎么写。比如让 AI 把「先写一句结论，再放三张卡片，最后列预算」存成个人 Skill。插件会从 <code style="overflow-wrap:anywhere">~/.dsh/html-deck/skills/</code> 读取 Markdown 文件；下一轮对话中，按 Skill 名称调用。</p>
+      </details>
+    </section>
+
+    <section class="hdg-stop" data-deck-block="保存与预览">
+      <header class="hdg-head"><i class="hdg-step" aria-hidden="true"></i><h2 class="hdg-title">保存，再看成稿</h2><span class="hdg-type">Save &amp; present</span></header>
+      <p class="hdg-tip">点面板「保存」，等保存完成再切模式。用「预览」点开封面大图，或用「全屏」在新标签页展示纯净的 HTML。</p>
+      <div class="hdg-finish"><p><strong>想回到上一个版本？</strong>「历史」保留最近 5 次有改动的保存前备份。遇到「磁盘已更新」，先核对外部修改，再决定刷新还是覆盖。</p></div>
+      <details class="hdg-guide" data-deck-block="快捷键速查">
+        <summary><span>快捷键速查</span></summary>
+        <ul class="hdg-keys">
+          <li><span>保存当前文件</span><kbd class="hdg-key">Ctrl+S</kbd></li>
+          <li><span>退出输入，再按取消选择</span><kbd class="hdg-key">Esc</kbd></li>
+          <li><span>原地复制块</span><kbd class="hdg-key">Ctrl+D</kbd></li>
+          <li><span>同页复制、粘贴块</span><kbd class="hdg-key">Ctrl+C / Ctrl+V</kbd></li>
+          <li><span>上移、下移所选块</span><kbd class="hdg-key">Alt+↑ / Alt+↓</kbd></li>
+          <li><span>删除所选块</span><kbd class="hdg-key">Delete</kbd></li>
+          <li><span>撤销、重做</span><kbd class="hdg-key">Ctrl+Z / Ctrl+Y</kbd></li>
+          <li><span>编辑时操作网页交互</span><kbd class="hdg-key">Alt + 点击</kbd></li>
+          <li><span>选中 SVG 内部图形</span><kbd class="hdg-key">Shift + 点击</kbd></li>
+        </ul>
+        <p class="hdg-again">请先点进页面。打字时按一次 Esc 再使用块快捷键。Mac 可用 ⌘ 代替 Ctrl，⌥ 代替 Alt；重做也可按 ⌘⇧Z。</p>
+      </details>
+    </section>
+  </main>
+  <footer class="hdg-footer" data-deck-block="页脚"><span>HTML DECK</span><i class="hdg-tail"></i><span>END OF LINE</span><i class="hdg-sun"></i></footer>
+</div>
+<script>
+// 只读取所在预算块的表格。计算结果放在 Shadow DOM，不会写回文件或干扰编辑器的历史栈。
+// 复制行、调整列、复制章节以及撤销重建 DOM 后，实例都会就地更新。不使用内联点击处理器。
+(() => {
+  if (!window.customElements || customElements.get('hdg-trip-sum')) return;
+  const money = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 });
+  const tones = ['#ff9862','#ffda82','#73daca','#97bfff','#debcff'];
+  function price(text) {
+    const clean = text.trim().replace(/^[¥￥]\s*/, '').replace(/\s*元$/, '');
+    if (!/^(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?$/.test(clean)) return null;
+    const amount = Math.round(Number(clean.replaceAll(',', '')) * 100);
+    return Number.isSafeInteger(amount) ? amount : null;
+  }
+  class TripSum extends HTMLElement {
+    connectedCallback() {
+      if (!this.shadowRoot) {
+        const view = this.attachShadow({mode:'open'});
+        view.innerHTML = `<style>
+          *{box-sizing:border-box;pointer-events:none}span{display:block;color:#d5e8ff;font-size:13px;font-weight:550}b{font-size:clamp(26px,4.2cqi,45px);line-height:1.24;overflow-wrap:anywhere;letter-spacing:-.035em;font-variant-numeric:tabular-nums}div{min-width:75px;flex:0 1 auto}i{display:flex;height:7px;gap:3px;border-radius:5px;overflow:hidden;min-width:76px}em{min-width:0;border-radius:1px}small{display:block;color:#d5e8ff;font-size:13px;margin-top:7px}
+        </style><span>单人合计</span><b></b><div><i aria-hidden="true"></i><small></small></div>`;
+      }
+      const parent = this.closest('.hdg-bill');
+      if (!parent) return;
+      const update = () => {
+        const table = parent.querySelector('table');
+        const col = table?.querySelector('th[data-hdg-cost]')?.cellIndex;
+        const amounts = []; let incomplete = 0;
+        if (col != null) for (const body of table.tBodies) for (const row of body.rows) {
+          const amount = price(row.cells[col]?.textContent || '');
+          if (amount == null) incomplete++; else amounts.push(amount);
+        }
+        const root = this.shadowRoot, total = amounts.reduce((s,n)=>s+n,0);
+        root.querySelector('b').textContent = col == null ? '—' : '¥' + money.format(total/100);
+        root.querySelector('small').textContent = col == null ? '未找到金额列' : incomplete ? `${incomplete} 笔金额待填写` : `${amounts.length} 笔开销`;
+        root.querySelector('i').replaceChildren(...amounts.filter(n => n > 0).map((n,i) => {
+          const part = document.createElement('em'); part.style.backgroundColor = tones[i % tones.length]; part.style.flex = String(n); return part;
+        }));
+      };
+      this.watcher = new MutationObserver(update);
+      this.watcher.observe(parent, {subtree:true, childList:true, characterData:true});
+      update();
+    }
+    disconnectedCallback() { this.watcher?.disconnect(); }
+  }
+  customElements.define('hdg-trip-sum', TripSum);
+})();
+</script>
+</body>
+</html>
